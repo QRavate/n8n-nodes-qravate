@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "n8n nodes for QRavate dynamic QR codes: create QR codes, change their destination, pause them, read scan stats and react to events.",
 	"license": "MIT",
-	"homepage": "https://github.com/QRavate/n8n-nodes-qravate#readme",
+	"homepage": "https://www.qravate.com/integrations/n8n",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
