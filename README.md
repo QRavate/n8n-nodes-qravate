@@ -42,7 +42,7 @@ The trigger registers its webhook in your QRavate workspace when the workflow is
 ## Credentials
 
 1. You need a QRavate account on the **Pro** or **Max** plan (the API is included from Pro).
-2. In your QRavate account, open **API et webhooks** and create a key. It starts with `sk_` and is shown only once.
+2. In your QRavate account, open **API and webhooks** and create a key. It starts with `sk_` and is shown only once.
 3. In n8n, create a **QRavate API** credential and paste the key. Leave the API URL as it is.
 
 The key gives access to one workspace. Revoke it from QRavate at any time.
