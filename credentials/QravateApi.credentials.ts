@@ -24,7 +24,7 @@ export class QravateApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'Starts with sk_. Create it in your QRavate account, under API et webhooks (Pro and Max plans).',
+				'Starts with sk_. Create it in your QRavate account, under API and webhooks (Pro and Max plans).',
 		},
 		{
 			displayName: 'API URL',

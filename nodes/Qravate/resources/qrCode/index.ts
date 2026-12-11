@@ -46,8 +46,15 @@ export const qrCodeDescription: INodeProperties[] = [
 							type: 'generic',
 							properties: {
 								continue: '={{ !!$response.body.next_cursor }}',
+								// n8n replaces the query string with this one, even on the first page:
+								// keep the Search and State filters from the original request.
 								request: {
-									qs: { cursor: '={{ $response.body.next_cursor }}', limit: 200 },
+									qs: {
+										cursor: '={{ $response.body?.next_cursor ?? undefined }}',
+										limit: 200,
+										search: '={{ $request.qs?.search }}',
+										state: '={{ $request.qs?.state }}',
+									},
 								},
 							},
 						},
