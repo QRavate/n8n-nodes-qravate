@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- QRavate node, resource GS1 Product: create or update a product by GTIN, get, get many, set a GS1 link (digital product passport and the other GS1 link types).
+- QRavate node, resource E-Label: create, update, publish, get and list wine e-labels.
+- New QRavate Products Trigger node (polling): new GS1 product, new wine e-label, wine e-label published.
+- The credential test reads the integrations API, so a key from the Free plan connects. QR codes still need the Pro plan.
+
 ## 0.1.0
 
 - QRavate node: create, get, list, update, pause, resume and delete QR codes; read scan stats.

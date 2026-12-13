@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-qravate",
-	"version": "0.1.0",
-	"description": "n8n nodes for QRavate dynamic QR codes: create QR codes, change their destination, pause them, read scan stats and react to events.",
+	"version": "0.2.0",
+	"description": "n8n nodes for QRavate: dynamic QR codes, GS1 products with their digital product passport link, and wine e-labels.",
 	"license": "MIT",
 	"homepage": "https://www.qravate.com/integrations/n8n",
 	"keywords": [
@@ -9,7 +9,10 @@
 		"n8n",
 		"qravate",
 		"qr-code",
-		"dynamic-qr-code"
+		"dynamic-qr-code",
+		"gs1",
+		"digital-product-passport",
+		"e-label"
 	],
 	"author": {
 		"name": "QRavate",
@@ -46,7 +49,8 @@
 		],
 		"nodes": [
 			"dist/nodes/Qravate/Qravate.node.js",
-			"dist/nodes/QravateTrigger/QravateTrigger.node.js"
+			"dist/nodes/QravateTrigger/QravateTrigger.node.js",
+			"dist/nodes/QravateProductsTrigger/QravateProductsTrigger.node.js"
 		]
 	},
 	"devDependencies": {

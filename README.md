@@ -4,7 +4,7 @@
 [![Contract test](https://github.com/QRavate/n8n-nodes-qravate/actions/workflows/contract.yml/badge.svg)](https://github.com/QRavate/n8n-nodes-qravate/actions/workflows/contract.yml)
 [![npm](https://img.shields.io/npm/v/n8n-nodes-qravate)](https://www.npmjs.com/package/n8n-nodes-qravate)
 
-n8n community nodes for [QRavate](https://www.qravate.com), dynamic QR codes with style: create QR codes, change where they point without reprinting them, pause them, read their scan stats, and start workflows on QRavate events.
+n8n community nodes for [QRavate](https://www.qravate.com/en/integrations/n8n): dynamic QR codes, [GS1 Digital Link](https://www.qravate.com/en/gs1-digital-link) products with their [digital product passport](https://www.qravate.com/en/digital-product-passport) link, and [wine e-labels](https://www.qravate.com/en/wine-e-label). Create and update them from your data, and start workflows on QRavate events.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
@@ -28,9 +28,29 @@ In n8n, go to **Settings → Community Nodes → Install** and enter `n8n-nodes-
 | Get Stats | Scans over a period: total, unique visitors, per day, countries, devices |
 | Delete | Delete a QR code. It can be restored for 30 days from your QRavate account. |
 
+Resource **GS1 Product** (every plan):
+
+| Operation | What it does |
+|---|---|
+| Create or Update | Add a product by its GTIN and create its GS1 QR code, within your plan. Sending the same GTIN again updates it. |
+| Get | Get a product by its GTIN, with its QR code as SVG and PNG |
+| Get Many | List the products of your catalogue |
+| Set Link | Add, replace or remove one GS1 link: digital product passport (`gs1:dpp`), instructions, recall… |
+
+Resource **E-Label** (every plan):
+
+| Operation | What it does |
+|---|---|
+| Create | Create a wine e-label (ingredients and nutrition, in the EU languages you sell in) with its regulatory QR code, published if you ask |
+| Update | Change the draft: only the fields you set |
+| Publish | Publish the draft as a new version, hosted for 10 years |
+| Get / Get Many | Read e-labels, their publication state and what blocks publication |
+
 The node can also be used as a tool by n8n AI agents.
 
-**QRavate Trigger** node, starts a workflow when:
+**QRavate Products Trigger** node (every plan) polls QRavate and starts a workflow when a GS1 product is added, a wine e-label is created, or an e-label is published (once per version).
+
+**QRavate Trigger** node (Pro and Max plans), starts a workflow when:
 
 - a QR code is created (`qr.created`);
 - the destination of a QR code changes (`qr.destination_changed`);
@@ -41,9 +61,8 @@ The trigger registers its webhook in your QRavate workspace when the workflow is
 
 ## Credentials
 
-1. You need a QRavate account on the **Pro** or **Max** plan (the API is included from Pro).
-2. In your QRavate account, open **API and webhooks** and create a key. It starts with `sk_` and is shown only once.
-3. In n8n, create a **QRavate API** credential and paste the key. Leave the API URL as it is.
+1. In your QRavate account, open **Integrations → API and webhooks** and create a key. It starts with `sk_` and is shown only once. Keys work on every plan: GS1 products and e-labels from the Free plan; QR codes and the QRavate Trigger need the **Pro** or **Max** plan ([pricing](https://www.qravate.com/en/pricing)).
+2. In n8n, create a **QRavate API** credential and paste the key. Leave the API URL as it is.
 
 The key gives access to one workspace. Revoke it from QRavate at any time.
 

@@ -24,7 +24,7 @@ export class QravateApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'Starts with sk_. Create it in your QRavate account, under API and webhooks (Pro and Max plans).',
+				'Starts with sk_. Create it in your QRavate account, under Integrations → API and webhooks. Every plan: GS1 products and e-labels. Pro and Max plans: QR codes too.',
 		},
 		{
 			displayName: 'API URL',
@@ -44,10 +44,11 @@ export class QravateApi implements ICredentialType {
 		},
 	};
 
+	// The Products space answers on every plan, so the test works from the Free plan.
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{$credentials.baseUrl}}',
-			url: '/me',
+			baseURL: '={{$credentials.baseUrl.replace("/api/v1", "/api/integrations/v1")}}',
+			url: '/connection',
 		},
 	};
 }
