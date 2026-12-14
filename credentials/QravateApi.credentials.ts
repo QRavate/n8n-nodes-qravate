@@ -24,7 +24,7 @@ export class QravateApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'Starts with sk_. Create it in your QRavate account, under Integrations → API and webhooks. Every plan: GS1 products and e-labels. Pro and Max plans: QR codes too.',
+				'Starts with sk_. Create it in your QRavate account, under Integrations → API and webhooks. Every plan: GS1 products and e-labels. From the Essential plan: QR codes and triggers too.',
 		},
 		{
 			displayName: 'API URL',

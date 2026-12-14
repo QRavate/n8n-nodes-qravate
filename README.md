@@ -48,9 +48,9 @@ Resource **E-Label** (every plan):
 
 The node can also be used as a tool by n8n AI agents.
 
-**QRavate Products Trigger** node (every plan) polls QRavate and starts a workflow when a GS1 product is added, a wine e-label is created, or an e-label is published (once per version).
+**QRavate Products Trigger** node (Essential, Pro and Max plans) polls QRavate and starts a workflow when a GS1 product is added, a wine e-label is created, or an e-label is published (once per version).
 
-**QRavate Trigger** node (Pro and Max plans), starts a workflow when:
+**QRavate Trigger** node (Essential, Pro and Max plans), starts a workflow when:
 
 - a QR code is created (`qr.created`);
 - the destination of a QR code changes (`qr.destination_changed`);
@@ -61,7 +61,7 @@ The trigger registers its webhook in your QRavate workspace when the workflow is
 
 ## Credentials
 
-1. In your QRavate account, open **Integrations → API and webhooks** and create a key. It starts with `sk_` and is shown only once. Keys work on every plan: GS1 products and e-labels from the Free plan; QR codes and the QRavate Trigger need the **Pro** or **Max** plan ([pricing](https://www.qravate.com/en/pricing)).
+1. In your QRavate account, open **Integrations → API and webhooks** and create a key. It starts with `sk_` and is shown only once. Keys work on every plan: GS1 products and e-labels from the Free plan; QR codes and both triggers from the **Essential** plan. Automated creations and updates per month: 200 on Free, 2,000 on Essential, 20,000 on Pro, unlimited on Max ([pricing](https://www.qravate.com/en/pricing)).
 2. In n8n, create a **QRavate API** credential and paste the key. Leave the API URL as it is.
 
 The key gives access to one workspace. Revoke it from QRavate at any time.

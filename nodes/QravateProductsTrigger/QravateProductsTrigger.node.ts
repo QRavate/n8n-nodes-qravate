@@ -10,10 +10,10 @@ import {
 type ProductEvent = 'newProduct' | 'newElabel' | 'elabelPublished';
 
 const REQUESTS: Record<ProductEvent, { path: string; key: (item: IDataObject) => string }> = {
-	newProduct: { path: '/products?order=recent&limit=50', key: (item) => String(item.gtin) },
-	newElabel: { path: '/elabels?limit=100', key: (item) => String(item.id) },
+	newProduct: { path: '/triggers/products', key: (item) => String(item.gtin) },
+	newElabel: { path: '/triggers/elabels', key: (item) => String(item.id) },
 	// Each publication is a new version: the key includes it, so every new version triggers once.
-	elabelPublished: { path: '/elabels?status=published&limit=100', key: (item) => `${String(item.id)}-v${String(item.version)}` },
+	elabelPublished: { path: '/triggers/elabels-published', key: (item) => `${String(item.id)}-v${String(item.version)}` },
 };
 
 /** Keys already seen, kept between polls (bounded). */
@@ -27,7 +27,7 @@ export class QravateProductsTrigger implements INodeType {
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
-		description: 'Starts the workflow when a GS1 product or a wine e-label is added or published in QRavate (every plan)',
+		description: 'Starts the workflow when a GS1 product or a wine e-label is added or published in QRavate (Essential, Pro and Max plans)',
 		defaults: {
 			name: 'QRavate Products Trigger',
 		},

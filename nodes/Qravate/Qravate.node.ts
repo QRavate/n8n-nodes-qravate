@@ -35,7 +35,7 @@ export class Qravate implements INodeType {
 				options: [
 					{ name: 'E-Label', value: 'elabel', description: 'Wine e-label (all plans)' },
 					{ name: 'GS1 Product', value: 'product', description: 'GS1 product and its links, such as the digital product passport (all plans)' },
-					{ name: 'QR Code', value: 'qrCode', description: 'Dynamic QR code (Pro and Max plans)' },
+					{ name: 'QR Code', value: 'qrCode', description: 'Dynamic QR code (Essential, Pro and Max plans)' },
 				],
 				default: 'qrCode',
 			},
