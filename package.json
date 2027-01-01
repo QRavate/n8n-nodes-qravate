@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-qravate",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "n8n nodes for QRavate: dynamic QR codes, GS1 products with their digital product passport link, and wine e-labels.",
 	"license": "MIT",
 	"homepage": "https://www.qravate.com/integrations/n8n",

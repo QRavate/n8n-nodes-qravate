@@ -12,7 +12,11 @@ n8n community nodes for [QRavate](https://www.qravate.com/en/integrations/n8n): 
 
 ## Installation
 
-In n8n, go to **Settings → Community Nodes → Install** and enter `n8n-nodes-qravate`. See the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+QRavate is a [verified community node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes).
+
+**n8n Cloud and self-hosted n8n**: open the nodes panel, search for **QRavate** and click **Install**. On n8n Cloud, the **Verified Community Nodes** option must be enabled in the [Admin Panel](https://app.n8n.cloud/dashboard).
+
+**From npm, on a self-hosted n8n** (to choose the version): go to **Settings → Community nodes → Install** and enter `n8n-nodes-qravate`. If n8n answers that the package is not vetted for installation, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart it.
 
 ## Operations
 

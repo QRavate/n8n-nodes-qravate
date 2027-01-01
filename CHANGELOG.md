@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- README: installation from the nodes panel, on n8n Cloud and self-hosted, now that QRavate is a verified community node. No change in the nodes.
+
 ## 0.2.0
 
 - QRavate node, resource GS1 Product: create or update a product by GTIN, get, get many, set a GS1 link (digital product passport and the other GS1 link types).
