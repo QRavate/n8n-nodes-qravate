@@ -1,6 +1,5 @@
 // Weekly contract test: checks that the QRavate API still answers the calls this connector makes.
-// Runs against production with a dedicated test workspace (Pro plan) and one permanent test QR code,
-// so no QR code is created and the account's figures are not affected.
+// Runs with a dedicated test workspace and does not create any QR code.
 //
 //   QRAVATE_API_KEY=sk_... QRAVATE_TEST_QR_ID=... node scripts/contract-test.mjs
 import assert from 'node:assert/strict';
